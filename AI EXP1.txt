@@ -1,0 +1,33 @@
+%1-------------
+go :-
+    write('Enter first number: '),
+    read(X),
+    write('Enter second number: '),
+    read(Y),
+    Result is X + Y,
+    write('Addition is: '), write(Result).
+%2-------------
+
+max_num(X, Y, X) :- X >= Y.
+max_num(X, Y, Y) :- Y > X.
+%how to run-------------
+?- max_num(10, 25, M).
+M = 25.
+
+%3-------------
+count(10) :-
+    write(10), !.
+
+count(N) :-
+    N < 10,
+    write(N), nl,
+    N1 is N + 1,
+    count(N1).
+
+go :-
+    write('Enter a number: '),
+    read(N),
+    count(N).
+%how to run-------------
+?- go.
+

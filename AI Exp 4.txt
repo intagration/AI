@@ -1,0 +1,50 @@
+import heapq
+
+graph = {
+    'A': [('B', 4), ('C', 3)],
+    'B': [('D', 2), ('E', 6)],
+    'C': [('F', 1)],
+    'D': [],
+    'E': [('F', 1)],
+    'F': []
+}
+
+heuristic = {
+    'A': 5,
+    'B': 4,
+    'C': 2,
+    'D': 6,
+    'E': 3,
+    'F': 0
+}
+
+def best_first_search(start, goal):
+    visited = set()
+    priority_queue = []
+    
+    heapq.heappush(priority_queue, (heuristic[start], start))
+
+    while priority_queue:
+        _, current = heapq.heappop(priority_queue)
+        print("Visiting:", current)
+
+        if current == goal:
+            return True
+
+        visited.add(current)
+
+        for neighbor, _ in graph[current]:
+            if neighbor not in visited:
+                heapq.heappush(priority_queue, (heuristic[neighbor], neighbor))
+
+    return False
+
+
+start_node = 'A'
+goal_node = 'C'
+found = best_first_search(start_node, goal_node)
+
+if found:
+    print("Goal reached successfully!")
+else:
+    print("Goal not reachable.")

@@ -1,0 +1,33 @@
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D'],
+    'C': ['E'],
+    'D': ['F'],
+    'E': [],
+    'F': []
+}
+
+def dfs(graph, start, goal, visited=None):
+    if visited is None:
+        visited = set()
+
+    visited.add(start)
+
+    if start == goal:
+        return True
+
+    for neighbour in graph[start]:
+        if neighbour not in visited:
+            if dfs(graph, neighbour, goal, visited):
+                return True
+
+    return False
+
+
+source = 'A'
+destination = 'F'
+
+if dfs(graph, source, destination):
+    print(f"Path exists between {source} and {destination}")
+else:
+    print(f"No path exists between {source} and {destination}")
